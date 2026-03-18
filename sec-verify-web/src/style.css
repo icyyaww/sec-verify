@@ -1,0 +1,72 @@
+:root {
+  --sv-primary: #409eff;
+  --sv-success: #67c23a;
+  --sv-warning: #e6a23c;
+  --sv-danger: #f56c6c;
+  --sv-info: #909399;
+  --sv-bg: #f5f7fa;
+  --sv-card-bg: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #app {
+  height: 100%;
+  font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', Arial, sans-serif;
+  background-color: var(--sv-bg);
+  color: #303133;
+}
+
+/* 全局滚动条美化 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #c0c4cc;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 日志控制台样式 */
+.log-console {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 16px;
+  border-radius: 8px;
+  max-height: 400px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.log-console .log-line {
+  padding: 2px 0;
+}
+
+.log-console .log-time {
+  color: #6a9955;
+  margin-right: 8px;
+}
+
+.log-console .log-info {
+  color: #569cd6;
+}
+
+.log-console .log-warn {
+  color: #ce9178;
+}
+
+.log-console .log-error {
+  color: #f44747;
+}

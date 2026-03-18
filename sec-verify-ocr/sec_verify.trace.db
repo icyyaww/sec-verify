@@ -1,0 +1,3 @@
+2026-03-13 11:43:15 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "OCR_RESULT" not found (this database is empty); SQL statement:
+SELECT ef.file_name, ocr.ocr_text FROM OCR_RESULT ocr JOIN EVIDENCE_FILE ef ON ocr.evidence_file_id = ef.id JOIN CHAPTER_SECTION cs ON ef.section_id = cs.id WHERE cs.section_number = '8.1.1' AND cs.run_id = 2 AND (ef.file_name LIKE '1765%' OR ocr.ocr_text LIKE '%防火墙%' OR ocr.ocr_text LIKE '%数通%') ORDER BY ef.id LIMIT 5 [42104-214]

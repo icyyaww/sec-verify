@@ -1,0 +1,3 @@
+2026-03-13 11:26:11 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "OCR_RESULT" not found (this database is empty); SQL statement:
+SELECT ef.original_name, LENGTH(ocr.ocr_text) as chars FROM OCR_RESULT ocr JOIN EVIDENCE_FILE ef ON ocr.evidence_file_id = ef.id JOIN CHAPTER_SECTION cs ON ef.section_id = cs.id WHERE cs.section_number = '8.1.1' AND cs.run_id = 2 AND ocr.ocr_text IS NOT NULL ORDER BY ef.id [42104-214]

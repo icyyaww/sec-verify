@@ -1,0 +1,226 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::               (v2.7.18)
+
+2026-03-13 16:34:22.009  INFO 2476689 --- [           main] com.secverify.SecVerifyApplication       : Starting SecVerifyApplication v1.0.0 using Java 1.8.0_202 on icyyaww with PID 2476689 (/home/icyyaww/文档/刘总需求/安全验收自动化方案梳理/sec-verify/sec-verify-backend/target/sec-verify-backend-1.0.0.jar started by icyyaww in /home/icyyaww/文档/刘总需求/安全验收自动化方案梳理/sec-verify/sec-verify-backend)
+2026-03-13 16:34:22.010 DEBUG 2476689 --- [           main] com.secverify.SecVerifyApplication       : Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-03-13 16:34:22.011  INFO 2476689 --- [           main] com.secverify.SecVerifyApplication       : No active profile set, falling back to 1 default profile: "default"
+2026-03-13 16:34:23.145  INFO 2476689 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8090 (http)
+2026-03-13 16:34:23.157  INFO 2476689 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-03-13 16:34:23.157  INFO 2476689 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-03-13 16:34:23.350  INFO 2476689 --- [           main] o.a.c.c.C.[.[localhost].[/api/v1]        : Initializing Spring embedded WebApplicationContext
+2026-03-13 16:34:23.351  INFO 2476689 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1294 ms
+2026-03-13 16:34:23.384  INFO 2476689 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-03-13 16:34:23.599  INFO 2476689 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-03-13 16:34:23.613  INFO 2476689 --- [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2'. Database available at 'jdbc:h2:file:./data/sec_verify'
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.7 
+2026-03-13 16:34:24.622  WARN 2476689 --- [           main] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'; nested exception is org.springframework.boot.web.server.W2026-03-13 16:34:39.791  INFO 2476442 --- [nio-8090-exec-1] o.a.c.c.C.[.[localhost].[/api/v1]        : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-03-13 16:34:39.791  INFO 2476442 --- [nio-8090-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-03-13 16:34:39.793  INFO 2476442 --- [nio-8090-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-03-13 16:34:39.978 DEBUG 2476442 --- [nio-8090-exec-1] c.s.m.V.selectList_mpCount               : ==>  Preparing: SELECT COUNT(*) AS total FROM verification_run
+2026-03-13 16:34:39.987 DEBUG 2476442 --- [nio-8090-exec-1] c.s.m.V.selectList_mpCount               : ==> Parameters: 
+2026-03-13 16:34:40.004 DEBUG 2476442 --- [nio-8090-exec-1] c.s.m.V.selectList_mpCount               : <==      Total: 1
+2026-03-13 16:34:40.006 DEBUG 2476442 --- [nio-8090-exec-1] c.s.m.VerificationRunMapper.selectList   : ==>  Preparing: SELECT id,name,status,docx_original_name,docx_stored_path,docx_file_size,xlsx_original_name,xlsx_stored_path,xlsx_file_size,total_evidence_files,total_requirements,pass_count,fail_count,pass_rate,report_path,started_at,completed_at,created_at,updated_at FROM verification_run ORDER BY created_at DESC LIMIT ?
+2026-03-13 16:34:40.007 DEBUG 2476442 --- [nio-8090-exec-1] c.s.m.VerificationRunMapper.selectList   : ==> Parameters: 10(Long)
+2026-03-13 16:34:40.010 DEBUG 2476442 --- [nio-8090-exec-1] c.s.m.VerificationRunMapper.selectList   : <==      Total: 2
+2026-03-13 16:34:59.429 DEBUG 2476442 --- [nio-8090-exec-2] c.s.m.VerificationRunMapper.selectById   : ==>  Preparing: SELECT id,name,status,docx_original_name,docx_stored_path,docx_file_size,xlsx_original_name,xlsx_stored_path,xlsx_file_size,total_evidence_files,total_requirements,pass_count,fail_count,pass_rate,report_path,started_at,completed_at,created_at,updated_at FROM verification_run WHERE id=?
+2026-03-13 16:34:59.430 DEBUG 2476442 --- [nio-8090-exec-2] c.s.m.VerificationRunMapper.selectById   : ==> Parameters: 2(Long)
+2026-03-13 16:34:59.432 DEBUG 2476442 --- [nio-8090-exec-2] c.s.m.VerificationRunMapper.selectById   : <==      Total: 1
+2026-03-13 16:34:59.437 DEBUG 2476442 --- [nio-8090-exec-2] c.s.mapper.ExtractionLogMapper.insert    : ==>  Preparing: INSERT INTO extraction_log ( run_id, level, message, stage, created_at ) VALUES ( ?, ?, ?, ?, ? )
+2026-03-13 16:34:59.438 DEBUG 2476442 --- [nio-8090-exec-2] c.s.mapper.ExtractionLogMapper.insert    : ==> Parameters: 2(Long), INFO(String), 开始生成核验报告(DOCX)...(String), report(String), 2026-03-13T16:34:59.435(LocalDateTime)
+2026-03-13 16:34:59.440 DEBUG 2476442 --- [nio-8090-exec-2] c.s.mapper.ExtractionLogMapper.insert    : <==    Updates: 1
+2026-03-13 16:34:59.442 DEBUG 2476442 --- [nio-8090-exec-2] c.secverify.service.impl.LogServiceImpl  : [2] [report] INFO: 开始生成核验报告(DOCX)...
+2026-03-13 16:34:59.446 DEBUG 2476442 --- [nio-8090-exec-2] c.s.m.RequirementItemMapper.selectList   : ==>  Preparing: SELECT id,run_id,req_code,req_name,category,keywords,regex_pattern,timeliness_days,sort_order,created_at FROM requirement_item WHERE (run_id = ?) ORDER BY sort_order ASC
+2026-03-13 16:34:59.447 DEBUG 2476442 --- [nio-8090-exec-2] c.s.m.RequirementItemMapper.selectList   : ==> Parameters: 2(Long)
+2026-03-13 16:34:59.458 DEBUG 2476442 --- [nio-8090-exec-2] c.s.m.RequirementItemMapper.selectList   : <==      Total: 33
+2026-03-13 16:34:59.460 DEBUG 2476442 --- [nio-8090-exec-2] c.s.mapper.MatchResultMapper.selectList  : ==>  Preparing: SELECT id,run_id,requirement_id,keyword_hit,regex_hit,timeliness_hit,verdict,miss_reason,matched_evidence_count,manual_verdict,manual_reason,created_at FROM match_result WHERE (run_id = ?)
+2026-03-13 16:34:59.460 DEBUG 2476442 --- [nio-8090-exec-2] c.s.mapper.MatchResultMapper.selectList  : ==> Parameters: 2(Long)
+2026-03-13 16:34:59.465 DEBUG 2476442 --- [nio-8090-exec-2] c.s.mapper.MatchResultMapper.selectList  : <==      Total: 33
+2026-03-13 16:34:59.468 DEBUG 2476442 --- [nio-8090-exec-2] c.s.m.ChapterSectionMapper.selectList    : ==>  Preparing: SELECT id,run_id,section_number,section_title,evidence_count,sort_order,created_at FROM chapter_section WHERE (run_id = ?) ORDER BY sort_order ASC
+2026-03-13 16:34:59.468 DEBUG 2476442 --- [nio-8090-exec-2] c.s.m.ChapterSectionMapper.selectList    : ==> Parameters: 2(Long)
+2026-03-13 16:34:59.475 DEBUG 2476442 --- [nio-8090-exec-2] c.s.m.ChapterSectionMapper.selectList    : <==      Total: 43
+2026-03-13 16:35:00.123 DEBUG 2476442 --- [nio-8090-exec-2] c.s.m.VerificationRunMapper.updateById   : ==>  Preparing: UPDATE verification_run SET name=?, status=?, docx_original_name=?, docx_stored_path=?, docx_file_size=?, xlsx_original_name=?, xlsx_stored_path=?, xlsx_file_size=?, total_evidence_files=?, total_requirements=?, pass_count=?, fail_count=?, pass_rate=?, report_path=?, started_at=?, completed_at=?, created_at=?, updated_at=? WHERE id=?
+2026-03-13 16:35:00.125 DEBUG 2476442 --- [nio-8090-exec-2] c.s.m.VerificationRunMapper.updateById   : ==> Parameters: 测试(String), completed(String), 云网全量报告.docx(String), /home/icyyaww/文档/刘总需求/安全验收自动化方案梳理/sec-verify/sec-verify-backend/uploads/2/source.docx(String), 225584665(Long), 安全验收自动化方案梳理.xlsx(String), /home/icyyaww/文档/刘总需求/安全验收自动化方案梳理/sec-verify/sec-verify-backend/uploads/2/requirements.xlsx(String), 22464(Long), 460(Integer), 33(Integer), 15(Integer), 18(Integer), 45.45(BigDecimal), ./uploads/2/report.docx(String), 2026-03-12T14:17:33.214(LocalDateTime), 2026-03-13T14:50:46.658(LocalDateTime), 2026-03-12T14:17:15.996(LocalDateTime), 2026-03-13T16:35:00.118(LocalDateTime), 2(Long)
+2026-03-13 16:35:00.126 DEBUG 2476442 --- [nio-8090-exec-2] c.s.m.VerificationRunMapper.updateById   : <==    Updates: 1
+2026-03-13 16:35:00.126 DEBUG 2476442 --- [nio-8090-exec-2] c.s.mapper.ExtractionLogMapper.insert    : ==>  Preparing: INSERT INTO extraction_log ( run_id, level, message, stage, created_at ) VALUES ( ?, ?, ?, ?, ? )
+2026-03-13 16:35:00.126 DEBUG 2476442 --- [nio-8090-exec-2] c.s.mapper.ExtractionLogMapper.insert    : ==> Parameters: 2(Long), SUCCESS(String), 报告生成完成: report.docx(String), report(String), 2026-03-13T16:35:00.126(LocalDateTime)
+2026-03-13 16:35:00.127 DEBUG 2476442 --- [nio-8090-exec-2] c.s.mapper.ExtractionLogMapper.insert    : <==    Updates: 1
+2026-03-13 16:35:00.127 DEBUG 2476442 --- [nio-8090-exec-2] c.secverify.service.impl.LogServiceImpl  : [2] [report] SUCCESS: 报告生成完成: report.docx
+2026-03-13 16:35:07.000 DEBUG 2476442 --- [nio-8090-exec-3] c.s.m.VerificationRunMapper.selectById   : ==>  Preparing: SELECT id,name,status,docx_original_name,docx_stored_path,docx_file_size,xlsx_original_name,xlsx_stored_path,xlsx_file_size,total_evidence_files,total_requirements,pass_count,fail_count,pass_rate,report_path,started_at,completed_at,created_at,updated_at FROM verification_run WHERE id=?
+2026-03-13 16:35:07.000 DEBUG 2476442 --- [nio-8090-exec-3] c.s.m.VerificationRunMapper.selectById   : ==> Parameters: 2(Long)
+2026-03-13 16:35:07.001 DEBUG 2476442 --- [nio-8090-exec-3] c.s.m.VerificationRunMapper.selectById   : <==      Total: 1
+2026-03-13 16:35:07.002 DEBUG 2476442 --- [nio-8090-exec-3] c.s.m.VerificationRunMapper.selectById   : ==>  Preparing: SELECT id,name,status,docx_original_name,docx_stored_path,docx_file_size,xlsx_original_name,xlsx_stored_path,xlsx_file_size,total_evidence_files,total_requirements,pass_count,fail_count,pass_rate,report_path,started_at,completed_at,created_at,updated_at FROM verification_run WHERE id=?
+2026-03-13 16:35:07.002 DEBUG 2476442 --- [nio-8090-exec-3] c.s.m.VerificationRunMapper.selectById   : ==> Parameters: 2(Long)
+2026-03-13 16:35:07.002 DEBUG 2476442 --- [nio-8090-exec-3] c.s.m.VerificationRunMapper.selectById   : <==      Total: 1
+2026-03-13 16:35:19.933 DEBUG 2476442 --- [nio-8090-exec-4] c.s.m.VerificationRunMapper.selectById   : ==>  Preparing: SELECT id,name,status,docx_original_name,docx_stored_path,docx_file_size,xlsx_original_name,xlsx_stored_path,xlsx_file_size,total_evidence_files,total_requirements,pass_count,fail_count,pass_rate,report_path,started_at,completed_at,created_at,updated_at FROM verification_run WHERE id=?
+2026-03-13 16:35:19.933 DEBUG 2476442 --- [nio-8090-exec-4] c.s.m.VerificationRunMapper.selectById   : ==> Parameters: 2(Long)
+2026-03-13 16:35:19.934 DEBUG 2476442 --- [nio-8090-exec-4] c.s.m.VerificationRunMapper.selectById   : <==      Total: 1
+2026-03-13 16:35:19.934 DEBUG 2476442 --- [nio-8090-exec-4] c.s.m.VerificationRunMapper.selectById   : ==>  Preparing: SELECT id,name,status,docx_original_name,docx_stored_path,docx_file_size,xlsx_original_name,xlsx_stored_path,xlsx_file_size,total_evidence_files,total_requirements,pass_count,fail_count,pass_rate,report_path,started_at,completed_at,created_at,updated_at FROM verification_run WHERE id=?
+2026-03-13 16:35:19.934 DEBUG 2476442 --- [nio-8090-exec-4] c.s.m.VerificationRunMapper.selectById   : ==> Parameters: 2(Long)
+2026-03-13 16:35:19.935 DEBUG 2476442 --- [nio-8090-exec-4] c.s.m.VerificationRunMapper.selectById   : <==      Total: 1
+2026-03-13 16:38:36.930 DEBUG 2476442 --- [nio-8090-exec-5] c.s.m.VerificationRunMapper.selectById   : ==>  Preparing: SELECT id,name,status,docx_original_name,docx_stored_path,docx_file_size,xlsx_original_name,xlsx_stored_path,xlsx_file_size,total_evidence_files,total_requirements,pass_count,fail_count,pass_rate,report_path,started_at,completed_at,created_at,updated_at FROM verification_run WHERE id=?
+2026-03-13 16:38:36.930 DEBUG 2476442 --- [nio-8090-exec-5] c.s.m.VerificationRunMapper.selectById   : ==> Parameters: 2(Long)
+2026-03-13 16:38:36.931 DEBUG 2476442 --- [nio-8090-exec-5] c.s.m.VerificationRunMapper.selectById   : <==      Total: 1
+2026-03-13 16:38:36.978 DEBUG 2476442 --- [nio-8090-exec-6] c.s.m.VerificationRunMapper.selectById   : ==>  Preparing: SELECT id,name,status,docx_original_name,docx_stored_path,docx_file_size,xlsx_original_name,xlsx_stored_path,xlsx_file_size,total_evidence_files,total_requirements,pass_count,fail_count,pass_rate,report_path,started_at,completed_at,created_at,updated_at FROM verification_run WHERE id=?
+2026-03-13 16:38:36.979 DEBUG 2476442 --- [nio-8090-exec-6] c.s.m.VerificationRunMapper.selectById   : ==> Parameters: 2(Long)
+2026-03-13 16:38:36.979 DEBUG 2476442 --- [nio-8090-exec-6] c.s.m.VerificationRunMapper.selectById   : <==      Total: 1
+2026-03-13 16:38:36.980 DEBUG 2476442 --- [nio-8090-exec-6] c.s.mapper.ExtractionLogMapper.insert    : ==>  Preparing: INSERT INTO extraction_log ( run_id, level, message, stage, created_at ) VALUES ( ?, ?, ?, ?, ? )
+2026-03-13 16:38:36.980 DEBUG 2476442 --- [nio-8090-exec-6] c.s.mapper.ExtractionLogMapper.insert    : ==> Parameters: 2(Long), INFO(String), 开始生成核验报告(DOCX)...(String), report(String), 2026-03-13T16:38:36.979(LocalDateTime)
+2026-03-13 16:38:36.981 DEBUG 2476442 --- [nio-8090-exec-6] c.s.mapper.ExtractionLogMapper.insert    : <==    Updates: 1
+2026-03-13 16:38:36.982 DEBUG 2476442 --- [nio-8090-exec-6] c.secverify.service.impl.LogServiceImpl  : [2] [report] INFO: 开始生成核验报告(DOCX)...
+2026-03-13 16:38:36.983 DEBUG 2476442 --- [nio-8090-exec-6] c.s.m.RequirementItemMapper.selectList   : ==>  Preparing: SELECT id,run_id,req_code,req_name,category,keywords,regex_pattern,timeliness_days,sort_order,created_at FROM requirement_item WHERE (run_id = ?) ORDER BY sort_order ASC
+2026-03-13 16:38:36.983 DEBUG 2476442 --- [nio-8090-exec-6] c.s.m.RequirementItemMapper.selectList   : ==> Parameters: 2(Long)
+2026-03-13 16:38:36.987 DEBUG 2476442 --- [nio-8090-exec-6] c.s.m.RequirementItemMapper.selectList   : <==      Total: 33
+2026-03-13 16:38:36.988 DEBUG 2476442 --- [nio-8090-exec-6] c.s.mapper.MatchResultMapper.selectList  : ==>  Preparing: SELECT id,run_id,requirement_id,keyword_hit,regex_hit,timeliness_hit,verdict,miss_reason,matched_evidence_count,manual_verdict,manual_reason,created_at FROM match_result WHERE (run_id = ?)
+2026-03-13 16:38:36.988 DEBUG 2476442 --- [nio-8090-exec-6] c.s.mapper.MatchResultMapper.selectList  : ==> Parameters: 2(Long)
+2026-03-13 16:38:36.990 DEBUG 2476442 --- [nio-8090-exec-6] c.s.mapper.MatchResultMapper.selectList  : <==      Total: 33
+2026-03-13 16:38:36.991 DEBUG 2476442 --- [nio-8090-exec-6] c.s.m.ChapterSectionMapper.selectList    : ==>  Preparing: SELECT id,run_id,section_number,section_title,evidence_count,sort_order,created_at FROM chapter_section WHERE (run_id = ?) ORDER BY sort_order ASC
+2026-03-13 16:38:36.991 DEBUG 2476442 --- [nio-8090-exec-6] c.s.m.ChapterSectionMapper.selectList    : ==> Parameters: 2(Long)
+2026-03-13 16:38:36.993 DEBUG 2476442 --- [nio-8090-exec-6] c.s.m.ChapterSectionMapper.selectList    : <==      Total: 43
+2026-03-13 16:38:37.051 DEBUG 2476442 --- [nio-8090-exec-6] c.s.m.VerificationRunMapper.updateById   : ==>  Preparing: UPDATE verification_run SET name=?, status=?, docx_original_name=?, docx_stored_path=?, docx_file_size=?, xlsx_original_name=?, xlsx_stored_path=?, xlsx_file_size=?, total_evidence_files=?, total_requirements=?, pass_count=?, fail_count=?, pass_rate=?, report_path=?, started_at=?, completed_at=?, created_at=?, updated_at=? WHERE id=?
+2026-03-13 16:38:37.051 DEBUG 2476442 --- [nio-8090-exec-6] c.s.m.VerificationRunMapper.updateById   : ==> Parameters: 测试(String), completed(String), 云网全量报告.docx(String), /home/icyyaww/文档/刘总需求/安全验收自动化方案梳理/sec-verify/sec-verify-backend/uploads/2/source.docx(String), 225584665(Long), 安全验收自动化方案梳理.xlsx(String), /home/icyyaww/文档/刘总需求/安全验收自动化方案梳理/sec-verify/sec-verify-backend/uploads/2/requirements.xlsx(String), 22464(Long), 460(Integer), 33(Integer), 15(Integer), 18(Integer), 45.45(BigDecimal), ./uploads/2/report.docx(String), 2026-03-12T14:17:33.214(LocalDateTime), 2026-03-13T14:50:46.658(LocalDateTime), 2026-03-12T14:17:15.996(LocalDateTime), 2026-03-13T16:38:37.049(LocalDateTime), 2(Long)
+2026-03-13 16:38:37.052 DEBUG 2476442 --- [nio-8090-exec-6] c.s.m.VerificationRunMapper.updateById   : <==    Updates: 1
+2026-03-13 16:38:37.052 DEBUG 2476442 --- [nio-8090-exec-6] c.s.mapper.ExtractionLogMapper.insert    : ==>  Preparing: INSERT INTO extraction_log ( run_id, level, message, stage, created_at ) VALUES ( ?, ?, ?, ?, ? )
+2026-03-13 16:38:37.053 DEBUG 2476442 --- [nio-8090-exec-6] c.s.mapper.ExtractionLogMapper.insert    : ==> Parameters: 2(Long), SUCCESS(String), 报告生成完成: report.docx(String), report(String), 2026-03-13T16:38:37.052(LocalDateTime)
+2026-03-13 16:38:37.053 DEBUG 2476442 --- [nio-8090-exec-6] c.s.mapper.ExtractionLogMapper.insert    : <==    Updates: 1
+2026-03-13 16:38:37.053 DEBUG 2476442 --- [nio-8090-exec-6] c.secverify.service.impl.LogServiceImpl  : [2] [report] SUCCESS: 报告生成完成: report.docx
+2026-03-13 16:38:37.075 DEBUG 2476442 --- [nio-8090-exec-7] c.s.m.VerificationRunMapper.selectById   : ==>  Preparing: SELECT id,name,status,docx_original_name,docx_stored_path,docx_file_size,xlsx_original_name,xlsx_stored_path,xlsx_file_size,total_evidence_files,total_requirements,pass_count,fail_count,pass_rate,report_path,started_at,completed_at,created_at,updated_at FROM verification_run WHERE id=?
+2026-03-13 16:38:37.076 DEBUG 2476442 --- [nio-8090-exec-7] c.s.m.VerificationRunMapper.selectById   : ==> Parameters: 2(Long)
+2026-03-13 16:38:37.077 DEBUG 2476442 --- [nio-8090-exec-7] c.s.m.VerificationRunMapper.selectById   : <==      Total: 1
+2026-03-13 16:38:38.778 DEBUG 2476442 --- [nio-8090-exec-8] c.s.m.VerificationRunMapper.selectById   : ==>  Preparing: SELECT id,name,status,docx_original_name,docx_stored_path,docx_file_size,xlsx_original_name,xlsx_stored_path,xlsx_file_size,total_evidence_files,total_requirements,pass_count,fail_count,pass_rate,report_path,started_at,completed_at,created_at,updated_at FROM verification_run WHERE id=?
+2026-03-13 16:38:38.779 DEBUG 2476442 --- [nio-8090-exec-8] c.s.m.VerificationRunMapper.selectById   : ==> Parameters: 2(Long)
+2026-03-13 16:38:38.779 DEBUG 2476442 --- [nio-8090-exec-8] c.s.m.VerificationRunMapper.selectById   : <==      Total: 1
+2026-03-13 16:38:38.780 DEBUG 2476442 --- [nio-8090-exec-8] c.s.m.VerificationRunMapper.selectById   : ==>  Preparing: SELECT id,name,status,docx_original_name,docx_stored_path,docx_file_size,xlsx_original_name,xlsx_stored_path,xlsx_file_size,total_evidence_files,total_requirements,pass_count,fail_count,pass_rate,report_path,started_at,completed_at,created_at,updated_at FROM verification_run WHERE id=?
+2026-03-13 16:38:38.780 DEBUG 2476442 --- [nio-8090-exec-8] c.s.m.VerificationRunMapper.selectById   : ==> Parameters: 2(Long)
+2026-03-13 16:38:38.780 DEBUG 2476442 --- [nio-8090-exec-8] c.s.m.VerificationRunMapper.selectById   : <==      Total: 1
+2026-03-13 16:38:38.799 DEBUG 2476442 --- [nio-8090-exec-9] c.s.m.VerificationRunMapper.selectById   : ==>  Preparing: SELECT id,name,status,docx_original_name,docx_stored_path,docx_file_size,xlsx_original_name,xlsx_stored_path,xlsx_file_size,total_evidence_files,total_requirements,pass_count,fail_count,pass_rate,report_path,started_at,completed_at,created_at,updated_at FROM verification_run WHERE id=?
+2026-03-13 16:38:38.799 DEBUG 2476442 --- [nio-8090-exec-9] c.s.m.VerificationRunMapper.selectById   : ==> Parameters: 2(Long)
+2026-03-13 16:38:38.799 DEBUG 2476442 --- [nio-8090-exec-9] c.s.m.VerificationRunMapper.selectById   : <==      Total: 1
+2026-03-13 16:38:38.800 DEBUG 2476442 --- [nio-8090-exec-9] c.s.m.VerificationRunMapper.selectById   : ==>  Preparing: SELECT id,name,status,docx_original_name,docx_stored_path,docx_file_size,xlsx_original_name,xlsx_stored_path,xlsx_file_size,total_evidence_files,total_requirements,pass_count,fail_count,pass_rate,report_path,started_at,completed_at,created_at,updated_at FROM verification_run WHERE id=?
+2026-03-13 16:38:38.800 DEBUG 2476442 --- [nio-8090-exec-9] c.s.m.VerificationRunMapper.selectById   : ==> Parameters: 2(Long)
+2026-03-13 16:38:38.801 DEBUG 2476442 --- [nio-8090-exec-9] c.s.m.VerificationRunMapper.selectById   : <==      Total: 1
+2026-03-13 16:38:42.431 DEBUG 2476442 --- [io-8090-exec-10] c.s.m.VerificationRunMapper.selectById   : ==>  Preparing: SELECT id,name,status,docx_original_name,docx_stored_path,docx_file_size,xlsx_original_name,xlsx_stored_path,xlsx_file_size,total_evidence_files,total_requirements,pass_count,fail_count,pass_rate,report_path,started_at,completed_at,created_at,updated_at FROM verification_run WHERE id=?
+2026-03-13 16:38:42.431 DEBUG 2476442 --- [io-8090-exec-10] c.s.m.VerificationRunMapper.selectById   : ==> Parameters: 2(Long)
+2026-03-13 16:38:42.432 DEBUG 2476442 --- [io-8090-exec-10] c.s.m.VerificationRunMapper.selectById   : <==      Total: 1
+2026-03-13 16:38:42.432 DEBUG 2476442 --- [io-8090-exec-10] c.s.m.VerificationRunMapper.selectById   : ==>  Preparing: SELECT id,name,status,docx_original_name,docx_stored_path,docx_file_size,xlsx_original_name,xlsx_stored_path,xlsx_file_size,total_evidence_files,total_requirements,pass_count,fail_count,pass_rate,report_path,started_at,completed_at,created_at,updated_at FROM verification_run WHERE id=?
+2026-03-13 16:38:42.432 DEBUG 2476442 --- [io-8090-exec-10] c.s.m.VerificationRunMapper.selectById   : ==> Parameters: 2(Long)
+2026-03-13 16:38:42.435 DEBUG 2476442 --- [io-8090-exec-10] c.s.m.VerificationRunMapper.selectById   : <==      Total: 1
+2026-03-13 16:40:33.614 DEBUG 2476442 --- [nio-8090-exec-1] c.s.m.RequirementItemMapper.selectList   : ==>  Preparing: SELECT id,run_id,req_code,req_name,category,keywords,regex_pattern,timeliness_days,sort_order,created_at FROM requirement_item WHERE (run_id = ?) ORDER BY sort_order ASC
+2026-03-13 16:40:33.614 DEBUG 2476442 --- [nio-8090-exec-2] c.s.mapper.MatchResultMapper.selectList  : ==>  Preparing: SELECT id,run_id,requirement_id,keyword_hit,regex_hit,timeliness_hit,verdict,miss_reason,matched_evidence_count,manual_verdict,manual_reason,created_at FROM match_result WHERE (run_id = ?) ORDER BY created_at ASC
+2026-03-13 16:40:33.614 DEBUG 2476442 --- [nio-8090-exec-1] c.s.m.RequirementItemMapper.selectList   : ==> Parameters: 2(Long)
+2026-03-13 16:40:33.615 DEBUG 2476442 --- [nio-8090-exec-2] c.s.mapper.MatchResultMapper.selectList  : ==> Parameters: 2(Long)
+2026-03-13 16:40:33.618 DEBUG 2476442 --- [nio-8090-exec-1] c.s.m.RequirementItemMapper.selectList   : <==      Total: 33
+2026-03-13 16:40:33.620 DEBUG 2476442 --- [nio-8090-exec-2] c.s.mapper.MatchResultMapper.selectList  : <==      Total: 33
+2026-03-13 16:40:39.132 DEBUG 2476442 --- [nio-8090-exec-3] c.s.mapper.MatchResultMapper.selectList  : ==>  Preparing: SELECT id,run_id,requirement_id,keyword_hit,regex_hit,timeliness_hit,verdict,miss_reason,matched_evidence_count,manual_verdict,manual_reason,created_at FROM match_result WHERE (run_id = ?) ORDER BY created_at ASC
+2026-03-13 16:40:39.132 DEBUG 2476442 --- [nio-8090-exec-3] c.s.mapper.MatchResultMapper.selectList  : ==> Parameters: 2(Long)
+2026-03-13 16:40:39.134 DEBUG 2476442 --- [nio-8090-exec-3] c.s.mapper.MatchResultMapper.selectList  : <==      Total: 33
+2026-03-13 16:40:39.135 DEBUG 2476442 --- [nio-8090-exec-3] c.s.m.RequirementItemMapper.selectById   : ==>  Preparing: SELECT id,run_id,req_code,req_name,category,keywords,regex_pattern,timeliness_days,sort_order,created_at FROM requirement_item WHERE id=?
+2026-03-13 16:40:39.136 DEBUG 2476442 --- [nio-8090-exec-3] c.s.m.RequirementItemMapper.selectById   : ==> Parameters: 357(Long)
+2026-03-13 16:40:39.136 DEBUG 2476442 --- [nio-8090-exec-3] c.s.m.RequirementItemMapper.selectById   : <==      Total: 1
+2026-03-13 16:40:39.137 DEBUG 2476442 --- [nio-8090-exec-3] c.s.m.ChapterSectionMapper.selectList    : ==>  Preparing: SELECT id,run_id,section_number,section_title,evidence_count,sort_order,created_at FROM chapter_section WHERE (run_id = ?)
+2026-03-13 16:40:39.138 DEBUG 2476442 --- [nio-8090-exec-3] c.s.m.ChapterSectionMapper.selectList    : ==> Parameters: 2(Long)
+2026-03-13 16:40:39.140 DEBUG 2476442 --- [nio-8090-exec-3] c.s.m.ChapterSectionMapper.selectList    : <==      Total: 43
+2026-03-13 16:40:39.143 DEBUG 2476442 --- [nio-8090-exec-3] c.s.m.EvidenceFileMapper.selectList      : ==>  Preparing: SELECT id,run_id,section_id,seq,file_type,source_method,original_rid,original_target,stored_path,file_name,file_extension,file_size,contains_rar,parent_file_id,extract_status,extract_note,created_at FROM evidence_file WHERE (section_id IN (?,?,?,?)) ORDER BY seq ASC
+2026-03-13 16:40:39.143 DEBUG 2476442 --- [nio-8090-exec-3] c.s.m.EvidenceFileMapper.selectList      : ==> Parameters: 44(Long), 45(Long), 46(Long), 47(Long)
+2026-03-13 16:40:39.156 DEBUG 2476442 --- [nio-8090-exec-3] c.s.m.EvidenceFileMapper.selectList      : <==      Total: 89
+2026-03-13 16:40:40.188 DEBUG 2476442 --- [nio-8090-exec-4] c.s.m.EvidenceFileMapper.selectList      : ==>  Preparing: SELECT id,run_id,section_id,seq,file_type,source_method,original_rid,original_target,stored_path,file_name,file_extension,file_size,contains_rar,parent_file_id,extract_status,extract_note,created_at FROM evidence_file WHERE (run_id = ? AND extract_status = ?) ORDER BY seq ASC
+2026-03-13 16:40:40.188 DEBUG 2476442 --- [nio-8090-exec-4] c.s.m.EvidenceFileMapper.selectList      : ==> Parameters: 2(Long), ok(String)
+2026-03-13 16:40:40.208 DEBUG 2476442 --- [nio-8090-exec-4] c.s.m.EvidenceFileMapper.selectList      : <==      Total: 440
+2026-03-13 16:40:41.900 DEBUG 2476442 --- [nio-8090-exec-5] c.s.m.EvidenceFileMapper.selectList      : ==>  Preparing: SELECT id,run_id,section_id,seq,file_type,source_method,original_rid,original_target,stored_path,file_name,file_extension,file_size,contains_rar,parent_file_id,extract_status,extract_note,created_at FROM evidence_file WHERE (run_id = ? AND extract_status = ?) ORDER BY seq ASC
+2026-03-13 16:40:41.901 DEBUG 2476442 --- [nio-8090-exec-5] c.s.m.EvidenceFileMapper.selectList      : ==> Parameters: 2(Long), ok(String)
+2026-03-13 16:40:41.910 DEBUG 2476442 --- [nio-8090-exec-5] c.s.m.EvidenceFileMapper.selectList      : <==      Total: 440
+2026-03-13 16:41:17.327 DEBUG 2476442 --- [nio-8090-exec-6] c.s.mapper.MatchResultMapper.selectList  : ==>  Preparing: SELECT id,run_id,requirement_id,keyword_hit,regex_hit,timeliness_hit,verdict,miss_reason,matched_evidence_count,manual_verdict,manual_reason,created_at FROM match_result WHERE (run_id = ?) ORDER BY created_at ASC
+2026-03-13 16:41:17.328 DEBUG 2476442 --- [nio-8090-exec-6] c.s.mapper.MatchResultMapper.selectList  : ==> Parameters: 2(Long)
+2026-03-13 16:41:17.329 DEBUG 2476442 --- [nio-8090-exec-6] c.s.mapper.MatchResultMapper.selectList  : <==      Total: 33
+2026-03-13 16:41:17.330 DEBUG 2476442 --- [nio-8090-exec-6] c.s.m.RequirementItemMapper.selectById   : ==>  Preparing: SELECT id,run_id,req_code,req_name,category,keywords,regex_pattern,timeliness_days,sort_order,created_at FROM requirement_item WHERE id=?
+2026-03-13 16:41:17.331 DEBUG 2476442 --- [nio-8090-exec-6] c.s.m.RequirementItemMapper.selectById   : ==> Parameters: 361(Long)
+2026-03-13 16:41:17.331 DEBUG 2476442 --- [nio-8090-exec-6] c.s.m.RequirementItemMapper.selectById   : <==      Total: 1
+2026-03-13 16:41:17.333 DEBUG 2476442 --- [nio-8090-exec-6] c.s.m.ChapterSectionMapper.selectList    : ==>  Preparing: SELECT id,run_id,section_number,section_title,evidence_count,sort_order,created_at FROM chapter_section WHERE (run_id = ?)
+2026-03-13 16:41:17.333 DEBUG 2476442 --- [nio-8090-exec-6] c.s.m.ChapterSectionMapper.selectList    : ==> Parameters: 2(Long)
+2026-03-13 16:41:17.334 DEBUG 2476442 --- [nio-8090-exec-6] c.s.m.ChapterSectionMapper.selectList    : <==      Total: 43
+2026-03-13 16:41:17.335 DEBUG 2476442 --- [nio-8090-exec-6] c.s.m.EvidenceFileMapper.selectList      : ==>  Preparing: SELECT id,run_id,section_id,seq,file_type,source_method,original_rid,original_target,stored_path,file_name,file_extension,file_size,contains_rar,parent_file_id,extract_status,extract_note,created_at FROM evidence_file WHERE (section_id IN (?)) ORDER BY seq ASC
+2026-03-13 16:41:17.335 DEBUG 2476442 --- [nio-8090-exec-6] c.s.m.EvidenceFileMapper.selectList      : ==> Parameters: 52(Long)
+2026-03-13 16:41:17.336 DEBUG 2476442 --- [nio-8090-exec-6] c.s.m.EvidenceFileMapper.selectList      : <==      Total: 1
+2026-03-13 16:41:18.810 DEBUG 2476442 --- [nio-8090-exec-7] c.s.mapper.MatchResultMapper.selectList  : ==>  Preparing: SELECT id,run_id,requirement_id,keyword_hit,regex_hit,timeliness_hit,verdict,miss_reason,matched_evidence_count,manual_verdict,manual_reason,created_at FROM match_result WHERE (run_id = ?) ORDER BY created_at ASC
+2026-03-13 16:41:18.810 DEBUG 2476442 --- [nio-8090-exec-7] c.s.mapper.MatchResultMapper.selectList  : ==> Parameters: 2(Long)
+2026-03-13 16:41:18.811 DEBUG 2476442 --- [nio-8090-exec-7] c.s.mapper.MatchResultMapper.selectList  : <==      Total: 33
+2026-03-13 16:41:18.811 DEBUG 2476442 --- [nio-8090-exec-7] c.s.m.RequirementItemMapper.selectById   : ==>  Preparing: SELECT id,run_id,req_code,req_name,category,keywords,regex_pattern,timeliness_days,sort_order,created_at FROM requirement_item WHERE id=?
+2026-03-13 16:41:18.811 DEBUG 2476442 --- [nio-8090-exec-7] c.s.m.RequirementItemMapper.selectById   : ==> Parameters: 360(Long)
+2026-03-13 16:41:18.812 DEBUG 2476442 --- [nio-8090-exec-7] c.s.m.RequirementItemMapper.selectById   : <==      Total: 1
+2026-03-13 16:41:18.812 DEBUG 2476442 --- [nio-8090-exec-7] c.s.m.ChapterSectionMapper.selectList    : ==>  Preparing: SELECT id,run_id,section_number,section_title,evidence_count,sort_order,created_at FROM chapter_section WHERE (run_id = ?)
+2026-03-13 16:41:18.812 DEBUG 2476442 --- [nio-8090-exec-7] c.s.m.ChapterSectionMapper.selectList    : ==> Parameters: 2(Long)
+2026-03-13 16:41:18.813 DEBUG 2476442 --- [nio-8090-exec-7] c.s.m.ChapterSectionMapper.selectList    : <==      Total: 43
+2026-03-13 16:41:18.814 DEBUG 2476442 --- [nio-8090-exec-7] c.s.m.EvidenceFileMapper.selectList      : ==>  Preparing: SELECT id,run_id,section_id,seq,file_type,source_method,original_rid,original_target,stored_path,file_name,file_extension,file_size,contains_rar,parent_file_id,extract_status,extract_note,created_at FROM evidence_file WHERE (section_id IN (?)) ORDER BY seq ASC
+2026-03-13 16:41:18.814 DEBUG 2476442 --- [nio-8090-exec-7] c.s.m.EvidenceFileMapper.selectList      : ==> Parameters: 51(Long)
+2026-03-13 16:41:18.814 DEBUG 2476442 --- [nio-8090-exec-7] c.s.m.EvidenceFileMapper.selectList      : <==      Total: 4
+2026-03-13 16:41:24.074 DEBUG 2476442 --- [nio-8090-exec-8] c.s.mapper.MatchResultMapper.selectList  : ==>  Preparing: SELECT id,run_id,requirement_id,keyword_hit,regex_hit,timeliness_hit,verdict,miss_reason,matched_evidence_count,manual_verdict,manual_reason,created_at FROM match_result WHERE (run_id = ?) ORDER BY created_at ASC
+2026-03-13 16:41:24.074 DEBUG 2476442 --- [nio-8090-exec-8] c.s.mapper.MatchResultMapper.selectList  : ==> Parameters: 2(Long)
+2026-03-13 16:41:24.075 DEBUG 2476442 --- [nio-8090-exec-8] c.s.mapper.MatchResultMapper.selectList  : <==      Total: 33
+2026-03-13 16:41:24.075 DEBUG 2476442 --- [nio-8090-exec-8] c.s.m.RequirementItemMapper.selectById   : ==>  Preparing: SELECT id,run_id,req_code,req_name,category,keywords,regex_pattern,timeliness_days,sort_order,created_at FROM requirement_item WHERE id=?
+2026-03-13 16:41:24.075 DEBUG 2476442 --- [nio-8090-exec-8] c.s.m.RequirementItemMapper.selectById   : ==> Parameters: 363(Long)
+2026-03-13 16:41:24.075 DEBUG 2476442 --- [nio-8090-exec-8] c.s.m.RequirementItemMapper.selectById   : <==      Total: 1
+2026-03-13 16:41:24.076 DEBUG 2476442 --- [nio-8090-exec-8] c.s.m.ChapterSectionMapper.selectList    : ==>  Preparing: SELECT id,run_id,section_number,section_title,evidence_count,sort_order,created_at FROM chapter_section WHERE (run_id = ?)
+2026-03-13 16:41:24.076 DEBUG 2476442 --- [nio-8090-exec-8] c.s.m.ChapterSectionMapper.selectList    : ==> Parameters: 2(Long)
+2026-03-13 16:41:24.076 DEBUG 2476442 --- [nio-8090-exec-8] c.s.m.ChapterSectionMapper.selectList    : <==      Total: 43
+2026-03-13 16:41:24.077 DEBUG 2476442 --- [nio-8090-exec-8] c.s.m.EvidenceFileMapper.selectList      : ==>  Preparing: SELECT id,run_id,section_id,seq,file_type,source_method,original_rid,original_target,stored_path,file_name,file_extension,file_size,contains_rar,parent_file_id,extract_status,extract_note,created_at FROM evidence_file WHERE (section_id IN (?)) ORDER BY seq ASC
+2026-03-13 16:41:24.077 DEBUG 2476442 --- [nio-8090-exec-8] c.s.m.EvidenceFileMapper.selectList      : ==> Parameters: 55(Long)
+2026-03-13 16:41:24.077 DEBUG 2476442 --- [nio-8090-exec-8] c.s.m.EvidenceFileMapper.selectList      : <==      Total: 16
+2026-03-13 16:41:35.074 DEBUG 2476442 --- [nio-8090-exec-9] c.s.mapper.MatchResultMapper.selectList  : ==>  Preparing: SELECT id,run_id,requirement_id,keyword_hit,regex_hit,timeliness_hit,verdict,miss_reason,matched_evidence_count,manual_verdict,manual_reason,created_at FROM match_result WHERE (run_id = ?) ORDER BY created_at ASC
+2026-03-13 16:41:35.075 DEBUG 2476442 --- [nio-8090-exec-9] c.s.mapper.MatchResultMapper.selectList  : ==> Parameters: 2(Long)
+2026-03-13 16:41:35.075 DEBUG 2476442 --- [nio-8090-exec-9] c.s.mapper.MatchResultMapper.selectList  : <==      Total: 33
+2026-03-13 16:41:35.075 DEBUG 2476442 --- [nio-8090-exec-9] c.s.m.RequirementItemMapper.selectById   : ==>  Preparing: SELECT id,run_id,req_code,req_name,category,keywords,regex_pattern,timeliness_days,sort_order,created_at FROM requirement_item WHERE id=?
+2026-03-13 16:41:35.076 DEBUG 2476442 --- [nio-8090-exec-9] c.s.m.RequirementItemMapper.selectById   : ==> Parameters: 362(Long)
+2026-03-13 16:41:35.076 DEBUG 2476442 --- [nio-8090-exec-9] c.s.m.RequirementItemMapper.selectById   : <==      Total: 1
+2026-03-13 16:41:35.076 DEBUG 2476442 --- [nio-8090-exec-9] c.s.m.ChapterSectionMapper.selectList    : ==>  Preparing: SELECT id,run_id,section_number,section_title,evidence_count,sort_order,created_at FROM chapter_section WHERE (run_id = ?)
+2026-03-13 16:41:35.077 DEBUG 2476442 --- [nio-8090-exec-9] c.s.m.ChapterSectionMapper.selectList    : ==> Parameters: 2(Long)
+2026-03-13 16:41:35.077 DEBUG 2476442 --- [nio-8090-exec-9] c.s.m.ChapterSectionMapper.selectList    : <==      Total: 43
+2026-03-13 16:41:35.078 DEBUG 2476442 --- [nio-8090-exec-9] c.s.m.EvidenceFileMapper.selectList      : ==>  Preparing: SELECT id,run_id,section_id,seq,file_type,source_method,original_rid,original_target,stored_path,file_name,file_extension,file_size,contains_rar,parent_file_id,extract_status,extract_note,created_at FROM evidence_file WHERE (section_id IN (?)) ORDER BY seq ASC
+2026-03-13 16:41:35.078 DEBUG 2476442 --- [nio-8090-exec-9] c.s.m.EvidenceFileMapper.selectList      : ==> Parameters: 54(Long)
+2026-03-13 16:41:35.078 DEBUG 2476442 --- [nio-8090-exec-9] c.s.m.EvidenceFileMapper.selectList      : <==      Total: 2
+2026-03-13 16:42:05.746 DEBUG 2476442 --- [io-8090-exec-10] c.s.mapper.MatchResultMapper.selectList  : ==>  Preparing: SELECT id,run_id,requirement_id,keyword_hit,regex_hit,timeliness_hit,verdict,miss_reason,matched_evidence_count,manual_verdict,manual_reason,created_at FROM match_result WHERE (run_id = ?) ORDER BY created_at ASC
+2026-03-13 16:42:05.746 DEBUG 2476442 --- [io-8090-exec-10] c.s.mapper.MatchResultMapper.selectList  : ==> Parameters: 2(Long)
+2026-03-13 16:42:05.747 DEBUG 2476442 --- [io-8090-exec-10] c.s.mapper.MatchResultMapper.selectList  : <==      Total: 33
+2026-03-13 16:42:05.748 DEBUG 2476442 --- [io-8090-exec-10] c.s.m.RequirementItemMapper.selectById   : ==>  Preparing: SELECT id,run_id,req_code,req_name,category,keywords,regex_pattern,timeliness_days,sort_order,created_at FROM requirement_item WHERE id=?
+2026-03-13 16:42:05.748 DEBUG 2476442 --- [io-8090-exec-10] c.s.m.RequirementItemMapper.selectById   : ==> Parameters: 367(Long)
+2026-03-13 16:42:05.748 DEBUG 2476442 --- [io-8090-exec-10] c.s.m.RequirementItemMapper.selectById   : <==      Total: 1
+2026-03-13 16:42:05.749 DEBUG 2476442 --- [io-8090-exec-10] c.s.m.ChapterSectionMapper.selectList    : ==>  Preparing: SELECT id,run_id,section_number,section_title,evidence_count,sort_order,created_at FROM chapter_section WHERE (run_id = ?)
+2026-03-13 16:42:05.749 DEBUG 2476442 --- [io-8090-exec-10] c.s.m.ChapterSectionMapper.selectList    : ==> Parameters: 2(Long)
+2026-03-13 16:42:05.750 DEBUG 2476442 --- [io-8090-exec-10] c.s.m.ChapterSectionMapper.selectList    : <==      Total: 43
+2026-03-13 16:42:05.750 DEBUG 2476442 --- [io-8090-exec-10] c.s.m.EvidenceFileMapper.selectList      : ==>  Preparing: SELECT id,run_id,section_id,seq,file_type,source_method,original_rid,original_target,stored_path,file_name,file_extension,file_size,contains_rar,parent_file_id,extract_status,extract_note,created_at FROM evidence_file WHERE (section_id IN (?)) ORDER BY seq ASC
+2026-03-13 16:42:05.750 DEBUG 2476442 --- [io-8090-exec-10] c.s.m.EvidenceFileMapper.selectList      : ==> Parameters: 60(Long)
+2026-03-13 16:42:05.751 DEBUG 2476442 --- [io-8090-exec-10] c.s.m.EvidenceFileMapper.selectList      : <==      Total: 3
+2026-03-13 16:42:06.954 DEBUG 2476442 --- [nio-8090-exec-1] c.s.mapper.MatchResultMapper.selectList  : ==>  Preparing: SELECT id,run_id,requirement_id,keyword_hit,regex_hit,timeliness_hit,verdict,miss_reason,matched_evidence_count,manual_verdict,manual_reason,created_at FROM match_result WHERE (run_id = ?) ORDER BY created_at ASC
+2026-03-13 16:42:06.954 DEBUG 2476442 --- [nio-8090-exec-1] c.s.mapper.MatchResultMapper.selectList  : ==> Parameters: 2(Long)
+2026-03-13 16:42:06.955 DEBUG 2476442 --- [nio-8090-exec-1] c.s.mapper.MatchResultMapper.selectList  : <==      Total: 33
+2026-03-13 16:42:06.956 DEBUG 2476442 --- [nio-8090-exec-1] c.s.m.RequirementItemMapper.selectById   : ==>  Preparing: SELECT id,run_id,req_code,req_name,category,keywords,regex_pattern,timeliness_days,sort_order,created_at FROM requirement_item WHERE id=?
+2026-03-13 16:42:06.956 DEBUG 2476442 --- [nio-8090-exec-1] c.s.m.RequirementItemMapper.selectById   : ==> Parameters: 368(Long)
+2026-03-13 16:42:06.956 DEBUG 2476442 --- [nio-8090-exec-1] c.s.m.RequirementItemMapper.selectById   : <==      Total: 1
+2026-03-13 16:42:06.957 DEBUG 2476442 --- [nio-8090-exec-1] c.s.m.ChapterSectionMapper.selectList    : ==>  Preparing: SELECT id,run_id,section_number,section_title,evidence_count,sort_order,created_at FROM chapter_section WHERE (run_id = ?)
+2026-03-13 16:42:06.957 DEBUG 2476442 --- [nio-8090-exec-1] c.s.m.ChapterSectionMapper.selectList    : ==> Parameters: 2(Long)
+2026-03-13 16:42:06.958 DEBUG 2476442 --- [nio-8090-exec-1] c.s.m.ChapterSectionMapper.selectList    : <==      Total: 43
+2026-03-13 16:42:06.958 DEBUG 2476442 --- [nio-8090-exec-1] c.s.m.EvidenceFileMapper.selectList      : ==>  Preparing: SELECT id,run_id,section_id,seq,file_type,source_method,original_rid,original_target,stored_path,file_name,file_extension,file_size,contains_rar,parent_file_id,extract_status,extract_note,created_at FROM evidence_file WHERE (section_id IN (?)) ORDER BY seq ASC
+2026-03-13 16:42:06.958 DEBUG 2476442 --- [nio-8090-exec-1] c.s.m.EvidenceFileMapper.selectList      : ==> Parameters: 61(Long)
+2026-03-13 16:42:06.959 DEBUG 2476442 --- [nio-8090-exec-1] c.s.m.EvidenceFileMapper.selectList      : <==      Total: 4
+2026-03-13 16:42:58.842 DEBUG 2476442 --- [nio-8090-exec-2] c.s.m.EvidenceFileMapper.selectList      : ==>  Preparing: SELECT id,run_id,section_id,seq,file_type,source_method,original_rid,original_target,stored_path,file_name,file_extension,file_size,contains_rar,parent_file_id,extract_status,extract_note,created_at FROM evidence_file WHERE (run_id = ? AND extract_status = ?) ORDER BY seq ASC
+2026-03-13 16:42:58.842 DEBUG 2476442 --- [nio-8090-exec-2] c.s.m.EvidenceFileMapper.selectList      : ==> Parameters: 2(Long), ok(String)
+2026-03-13 16:42:58.851 DEBUG 2476442 --- [nio-8090-exec-2] c.s.m.EvidenceFileMapper.selectList      : <==      Total: 440
+2026-03-16 09:25:35.269 DEBUG 2476442 --- [nio-8090-exec-3] c.s.mapper.MatchResultMapper.selectList  : ==>  Preparing: SELECT id,run_id,requirement_id,keyword_hit,regex_hit,timeliness_hit,verdict,miss_reason,matched_evidence_count,manual_verdict,manual_reason,created_at FROM match_result WHERE (run_id = ?) ORDER BY created_at ASC
+2026-03-16 09:25:35.325 DEBUG 2476442 --- [nio-8090-exec-3] c.s.mapper.MatchResultMapper.selectList  : ==> Parameters: 2(Long)
+2026-03-16 09:25:35.327 DEBUG 2476442 --- [nio-8090-exec-3] c.s.mapper.MatchResultMapper.selectList  : <==      Total: 33
+2026-03-16 09:25:35.327 DEBUG 2476442 --- [nio-8090-exec-3] c.s.m.RequirementItemMapper.selectById   : ==>  Preparing: SELECT id,run_id,req_code,req_name,category,keywords,regex_pattern,timeliness_days,sort_order,created_at FROM requirement_item WHERE id=?
+2026-03-16 09:25:35.327 DEBUG 2476442 --- [nio-8090-exec-3] c.s.m.RequirementItemMapper.selectById   : ==> Parameters: 354(Long)
+2026-03-16 09:25:35.327 DEBUG 2476442 --- [nio-8090-exec-3] c.s.m.RequirementItemMapper.selectById   : <==      Total: 1
+2026-03-16 09:25:35.328 DEBUG 2476442 --- [nio-8090-exec-3] c.s.m.ChapterSectionMapper.selectList    : ==>  Preparing: SELECT id,run_id,section_number,section_title,evidence_count,sort_order,created_at FROM chapter_section WHERE (run_id = ?)
+2026-03-16 09:25:35.328 DEBUG 2476442 --- [nio-8090-exec-3] c.s.m.ChapterSectionMapper.selectList    : ==> Parameters: 2(Long)
+2026-03-16 09:25:35.329 DEBUG 2476442 --- [nio-8090-exec-3] c.s.m.ChapterSectionMapper.selectList    : <==      Total: 43
+2026-03-16 09:25:35.329 DEBUG 2476442 --- [nio-8090-exec-3] c.s.m.EvidenceFileMapper.selectList      : ==>  Preparing: SELECT id,run_id,section_id,seq,file_type,source_method,original_rid,original_target,stored_path,file_name,file_extension,file_size,contains_rar,parent_file_id,extract_status,extract_note,created_at FROM evidence_file WHERE (section_id IN (?)) ORDER BY seq ASC
+2026-03-16 09:25:35.330 DEBUG 2476442 --- [nio-8090-exec-3] c.s.m.EvidenceFileMapper.selectList      : ==> Parameters: 45(Long)
+2026-03-16 09:25:35.331 DEBUG 2476442 --- [nio-8090-exec-3] c.s.m.EvidenceFileMapper.selectList      : <==      Total: 51

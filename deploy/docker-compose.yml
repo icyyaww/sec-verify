@@ -1,0 +1,98 @@
+version: '3.8'
+
+services:
+  # PostgreSQL 数据库
+  postgres:
+    image: postgres:15-alpine
+    container_name: sv-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: sec_verify
+      POSTGRES_USER: secverify
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-SecVerify2026!}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/01-schema.sql
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U secverify -d sec_verify"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Spring Boot 后端
+  backend:
+    build:
+      context: ../sec-verify-backend
+      dockerfile: ../deploy/Dockerfile.backend
+    container_name: sv-backend
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/sec_verify
+      SPRING_DATASOURCE_USERNAME: secverify
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-SecVerify2026!}
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
+      SPRING_SQL_INIT_MODE: always
+      SPRING_SQL_INIT_SCHEMA_LOCATIONS: classpath:schema-pg.sql
+      APP_UPLOAD_DIR: /data/uploads
+      APP_OCR_SERVICE_URL: http://ocr:8100
+      APP_LLM_ENGINE: api
+    volumes:
+      - upload_data:/data/uploads
+    ports:
+      - "127.0.0.1:8090:8090"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8090/api/v1/runs?page=1&size=1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Python OCR + RAG 服务
+  ocr:
+    build:
+      context: ../sec-verify-ocr
+      dockerfile: ../deploy/Dockerfile.ocr
+    container_name: sv-ocr
+    restart: always
+    environment:
+      LLM_ENGINE: api
+      LLM_API_KEY: ${LLM_API_KEY}
+      LLM_API_BASE_URL: ${LLM_API_BASE_URL:-https://api.deepseek.com/v1}
+      LLM_API_MODEL: ${LLM_API_MODEL:-deepseek-chat}
+      LLM_API_MAX_OCR_CHARS: "50000"
+    volumes:
+      - upload_data:/data/uploads
+    ports:
+      - "127.0.0.1:8100:8100"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8100/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Nginx 反向代理 + 前端静态文件
+  nginx:
+    image: nginx:1.25-alpine
+    container_name: sv-nginx
+    restart: always
+    depends_on:
+      - backend
+    ports:
+      - "${LISTEN_PORT:-80}:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+      - frontend_dist:/usr/share/nginx/html
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+volumes:
+  pg_data:
+  upload_data:
+  frontend_dist:

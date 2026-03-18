@@ -1,0 +1,42 @@
+server:
+  port: 8090
+  servlet:
+    context-path: /api/v1
+
+spring:
+  application:
+    name: sec-verify-backend
+  servlet:
+    multipart:
+      max-file-size: 300MB
+      max-request-size: 300MB
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/sec_verify}
+    username: ${SPRING_DATASOURCE_USERNAME:secverify}
+    password: ${SPRING_DATASOURCE_PASSWORD:SecVerify2026!}
+    driver-class-name: ${SPRING_DATASOURCE_DRIVER_CLASS_NAME:org.postgresql.Driver}
+  sql:
+    init:
+      mode: ${SPRING_SQL_INIT_MODE:always}
+      schema-locations: ${SPRING_SQL_INIT_SCHEMA_LOCATIONS:classpath:schema-pg.sql}
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+
+mybatis-plus:
+  mapper-locations: classpath:/mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+
+app:
+  upload-dir: ${APP_UPLOAD_DIR:./uploads}
+  ocr-service-url: ${APP_OCR_SERVICE_URL:http://localhost:8100}
+  llm-engine: ${APP_LLM_ENGINE:api}
+
+logging:
+  level:
+    com.secverify: INFO

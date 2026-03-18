@@ -1,0 +1,29 @@
+# Python
+sec-verify-ocr/venv/
+sec-verify-ocr/__pycache__/
+*.pyc
+
+# Java
+sec-verify-backend/target/
+sec-verify-backend/data/
+*.class
+
+# 上传的测试文件（服务器运行时产生）
+sec-verify-backend/uploads/
+
+# 前端
+sec-verify-web/node_modules/
+sec-verify-web/dist/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 环境变量（含 API Key，不要提交）
+deploy/.env
+sec-verify-ocr/.env
